@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Placement Drives | CPE-DT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+                    <span class="topbar-title">Placement Drive &amp; Criteria Management</span>
+                </div>
+                <div class="user-pill" id="topbarUser"></div>
+            </header>
+
+            <main class="page-body">
+                <div class="flex-between mb-2">
+                    <select id="adminDriveStatusFilter" class="form-control" style="max-width:220px;">
+                        <option value="ALL">All Drive Statuses</option>
+                        <option value="UPCOMING">Upcoming</option>
+                        <option value="ONGOING">Ongoing</option>
+                        <option value="COMPLETED">Completed</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                    <button type="button" class="btn btn-primary" onclick="openDriveModal()">+ Create Placement Drive</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Company &amp; Role</th>
+                                <th>Package</th>
+                                <th>Eligibility Criteria</th>
+                                <th>Deadline / Drive Date</th>
+                                <th>Status</th>
+                                <th>Applicants</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminDrivesBody">
+                            <tr><td colspan="7">Loading placement drives...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Create / Edit Drive Modal -->
+    <div id="driveFormModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="driveFormModalTitle">Create Placement Drive</h3>
+                <button type="button" class="modal-close" onclick="closeModal('driveFormModal')">&times;</button>
+            </div>
+            <div id="driveFormAlert" class="alert"></div>
+            <form id="driveForm">
+                <input type="hidden" id="drvId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="drvCompanyId">Company *</label>
+                        <select id="drvCompanyId" class="form-control" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="drvJobRole">Job Role *</label>
+                        <input type="text" id="drvJobRole" class="form-control" placeholder="e.g. Software Engineer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="drvPackage">Package (LPA) *</label>
+                        <input type="number" id="drvPackage" class="form-control" step="0.1" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="drvSalaryDetails">Salary Breakdown</label>
+                        <input type="text" id="drvSalaryDetails" class="form-control" placeholder="e.g. 10 LPA Fixed + 2 LPA Bonus">
+                    </div>
+                    <div class="form-group">
+                        <label for="drvDeadline">Application Deadline *</label>
+                        <input type="date" id="drvDeadline" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="drvDate">Drive Date *</label>
+                        <input type="date" id="drvDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="drvVenue">Venue</label>
+                        <input type="text" id="drvVenue" class="form-control" placeholder="Main Auditorium / Online">
+                    </div>
+                    <div class="form-group">
+                        <label for="drvMode">Drive Mode</label>
+                        <select id="drvMode" class="form-control">
+                            <option value="On-Campus">On-Campus</option>
+                            <option value="Virtual">Virtual</option>
+                            <option value="Hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="drvStatus">Drive Status *</label>
+                        <select id="drvStatus" class="form-control">
+                            <option value="UPCOMING">UPCOMING</option>
+                            <option value="ONGOING">ONGOING</option>
+                            <option value="COMPLETED">COMPLETED</option>
+                            <option value="CANCELLED">CANCELLED</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="drvSkills">Required Skills</label>
+                        <input type="text" id="drvSkills" class="form-control" placeholder="Java, Spring Boot, SQL">
+                    </div>
+
+                    <div class="form-group full" style="border-top:1px solid var(--border);padding-top:0.85rem;margin-bottom:0;">
+                        <strong>Eligibility Criteria</strong>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="drvMinCgpa">Minimum CGPA *</label>
+                        <input type="number" id="drvMinCgpa" class="form-control" step="0.01" min="0" max="10" value="7.0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="drvMaxBacklogs">Max Allowed Backlogs *</label>
+                        <input type="number" id="drvMaxBacklogs" class="form-control" min="0" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="drvBranches">Eligible Branches (comma-separated or ALL) *</label>
+                        <input type="text" id="drvBranches" class="form-control" value="CSE,IT,ECE" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="drvGradYear">Graduation Year (optional)</label>
+                        <input type="number" id="drvGradYear" class="form-control" value="2027" min="2020" max="2035">
+                    </div>
+                    <div class="form-group full">
+                        <label for="drvJobDesc">Job Description *</label>
+                        <textarea id="drvJobDesc" class="form-control" required></textarea>
+                    </div>
+                    <div class="form-group full">
+                        <label for="drvAddReq">Additional Requirements</label>
+                        <input type="text" id="drvAddReq" class="form-control">
+                    </div>
+                </div>
+                <div class="flex-between mt-1">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('driveFormModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Placement Drive</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Eligible vs Non-Eligible Students Modal -->
+    <div id="driveEligibilityModal" class="modal-backdrop">
+        <div class="modal" style="max-width:860px;">
+            <div class="modal-header">
+                <h3 id="driveEligModalTitle">Eligible &amp; Non-Eligible Students</h3>
+                <button type="button" class="modal-close" onclick="closeModal('driveEligibilityModal')">&times;</button>
+            </div>
+            <div id="driveEligModalBody">Loading...</div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

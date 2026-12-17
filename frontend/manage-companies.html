@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Companies | CPE-DT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+                    <span class="topbar-title">Company Management</span>
+                </div>
+                <div class="user-pill" id="topbarUser"></div>
+            </header>
+
+            <main class="page-body">
+                <div class="flex-between mb-2">
+                    <input type="text" id="adminCompanySearch" class="form-control" placeholder="Search companies..." style="max-width:340px;">
+                    <button type="button" class="btn btn-primary" onclick="openCompanyModal()">+ Add Company</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Industry</th>
+                                <th>Location</th>
+                                <th>HR Contact</th>
+                                <th>Active Drives</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCompaniesBody">
+                            <tr><td colspan="6">Loading companies...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Company Modal -->
+    <div id="companyModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="companyModalTitle">Add Company</h3>
+                <button type="button" class="modal-close" onclick="closeModal('companyModal')">&times;</button>
+            </div>
+            <div id="companyFormAlert" class="alert"></div>
+            <form id="companyForm">
+                <input type="hidden" id="compId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="compName">Company Name *</label>
+                        <input type="text" id="compName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="compIndustry">Industry *</label>
+                        <input type="text" id="compIndustry" class="form-control" placeholder="e.g. Software / FinTech" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="compLocation">Location *</label>
+                        <input type="text" id="compLocation" class="form-control" placeholder="e.g. Bengaluru" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="compWebsite">Website</label>
+                        <input type="url" id="compWebsite" class="form-control" placeholder="https://company.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="compHrName">HR Contact Name</label>
+                        <input type="text" id="compHrName" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="compHrEmail">HR Contact Email</label>
+                        <input type="email" id="compHrEmail" class="form-control">
+                    </div>
+                    <div class="form-group full">
+                        <label for="compLogo">Logo URL (optional)</label>
+                        <input type="text" id="compLogo" class="form-control" placeholder="Auto-generated if left blank">
+                    </div>
+                    <div class="form-group full">
+                        <label for="compDescription">Company Description</label>
+                        <textarea id="compDescription" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="flex-between mt-1">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('companyModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Company</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

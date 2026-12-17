@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CPE-DT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+                    <span class="topbar-title">Student Dashboard</span>
+                </div>
+                <div class="user-pill" id="topbarUser"></div>
+            </header>
+
+            <main class="page-body">
+                <div id="dashboardAlert" class="alert"></div>
+
+                <!-- Student Profile Summary Banner -->
+                <div class="card mb-2" id="studentBanner">
+                    <div class="flex-between">
+                        <div>
+                            <h2 id="dashStudentName">Loading profile...</h2>
+                            <p class="text-muted text-sm" id="dashStudentMeta"></p>
+                        </div>
+                        <div class="flex-between">
+                            <a href="student-profile.html" class="btn btn-outline btn-sm">Edit Profile &amp; Resume</a>
+                            <a href="eligibility.html" class="btn btn-primary btn-sm">Run Eligibility Check</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Drives</div>
+                        <div class="stat-value" id="statTotalDrives">0</div>
+                        <div class="stat-sub">Available on campus</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-label">Eligible Drives</div>
+                        <div class="stat-value" id="statEligibleDrives">0</div>
+                        <div class="stat-sub">Criteria matched</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-label">Non-Eligible</div>
+                        <div class="stat-value" id="statNonEligibleDrives">0</div>
+                        <div class="stat-sub">View reasons in checker</div>
+                    </div>
+                    <div class="stat-card accent">
+                        <div class="stat-label">Applied Companies</div>
+                        <div class="stat-value" id="statApplied">0</div>
+                        <div class="stat-sub" id="statSelectedSub">0 Selected</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <!-- Upcoming Drives & Quick Apply -->
+                    <div class="card">
+                        <div class="flex-between mb-1">
+                            <h3>Upcoming Placement Drives</h3>
+                            <a href="placement-drives.html" class="text-sm">View all</a>
+                        </div>
+                        <div id="dashUpcomingDrives">Loading...</div>
+                    </div>
+
+                    <!-- Recent Notifications -->
+                    <div class="card">
+                        <div class="flex-between mb-1">
+                            <h3>Recent Notifications</h3>
+                            <a href="notifications.html" class="text-sm">All alerts</a>
+                        </div>
+                        <div id="dashNotifications">Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Recent Applications Table -->
+                <div class="card mt-2">
+                    <div class="flex-between mb-1">
+                        <h3>Recent Applications</h3>
+                        <a href="applications.html" class="text-sm">Track all applications</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Role</th>
+                                    <th>Package</th>
+                                    <th>Drive Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashApplicationsBody">
+                                <tr><td colspan="5">Loading applications...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>

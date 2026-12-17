@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Login | CPE-DT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body class="auth-page">
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">CP</span>
+                <span>CPE-DT Portal</span>
+            </a>
+            <div class="nav-actions">
+                <a href="register.html" class="btn btn-primary">Student Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Sign In to CPE-DT</h1>
+                <p>Use your Student or Placement Officer (Admin) credentials.</p>
+            </div>
+
+            <div id="loginAlert" class="alert"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="you@campus.edu" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" required>
+                </div>
+                <button type="submit" id="loginBtn" class="btn btn-primary btn-lg" style="width:100%;">
+                    Log In
+                </button>
+            </form>
+
+            <div class="demo-box">
+                <strong>Quick Demo Accounts</strong> (Password: <code>Password@123</code>)
+                <div class="demo-btn-row">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('aarav.sharma@campus.edu')">
+                        Student (CSE, 8.45)
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('rohan.verma@campus.edu')">
+                        Student (ME, 6.40)
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('admin@campus.edu')">
+                        Admin / TPO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CPE-DT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+                    <span class="topbar-title">Placement Officer (Admin) Dashboard</span>
+                </div>
+                <div class="user-pill" id="topbarUser"></div>
+            </header>
+
+            <main class="page-body">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Registered Students</div>
+                        <div class="stat-value" id="admStudents">0</div>
+                        <div class="stat-sub">Across all branches</div>
+                    </div>
+                    <div class="stat-card accent">
+                        <div class="stat-label">Partner Companies</div>
+                        <div class="stat-value" id="admCompanies">0</div>
+                        <div class="stat-sub">Active recruiters</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-label">Placement Drives</div>
+                        <div class="stat-value" id="admDrives">0</div>
+                        <div class="stat-sub" id="admUpcomingSub">0 Upcoming</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-label">Selected Students</div>
+                        <div class="stat-value" id="admSelected">0</div>
+                        <div class="stat-sub" id="admAppsSub">0 Total Applications</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3 class="mb-1">Applications by Stage</h3>
+                        <div id="statusChart">Loading chart...</div>
+                    </div>
+                    <div class="card">
+                        <h3 class="mb-1">Students &amp; Selections by Branch</h3>
+                        <div id="branchChart">Loading chart...</div>
+                    </div>
+                </div>
+
+                <div class="card mt-2">
+                    <div class="flex-between mb-1">
+                        <h3>Recent Student Applications (Quick Status Update)</h3>
+                        <a href="manage-students.html" class="btn btn-outline btn-sm">Manage All Applications</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Branch / CGPA</th>
+                                    <th>Company &amp; Role</th>
+                                    <th>Current Status</th>
+                                    <th>Update Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminRecentAppsBody">
+                                <tr><td colspan="5">Loading applications...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

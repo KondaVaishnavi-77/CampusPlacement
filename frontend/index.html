@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Placement Eligibility &amp; Drive Tracker (CPE-DT)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">CP</span>
+                <span>CPE-DT Portal</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="companies.html">Companies</a></li>
+                <li><a href="placement-drives.html">Placement Drives</a></li>
+                <li><a href="#features">Features</a></li>
+            </ul>
+            <div class="nav-actions" id="publicNavActions">
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="register.html" class="btn btn-primary">Student Register</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-pill">Campus Placement Cell • Academic Year 2026–2027</span>
+                <h1>Campus Placement Eligibility &amp; Drive Tracker</h1>
+                <p>
+                    Check your company-wise placement eligibility automatically, explore recruiting partners,
+                    apply to verified campus drives, and track every selection stage in real time.
+                </p>
+                <div class="hero-actions">
+                    <a href="register.html" class="btn btn-accent btn-lg">Register as Student</a>
+                    <a href="login.html" class="btn btn-secondary btn-lg">Portal Login</a>
+                    <a href="placement-drives.html" class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.45);">Explore Drives</a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <h3 style="margin-bottom:0.35rem;">Live Placement Snapshot</h3>
+                <p style="font-size:0.86rem;margin-bottom:0.5rem;">Real-time metrics synced with the Training &amp; Placement database.</p>
+                <div class="hero-stat-grid">
+                    <div class="hero-stat">
+                        <strong id="homeTotalCompanies">--</strong>
+                        <span>Partner Companies</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong id="homeUpcomingDrives">--</strong>
+                        <span>Upcoming Drives</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong id="homeTotalDrives">--</strong>
+                        <span>Total Drives</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>100%</strong>
+                        <span>Auto Eligibility Check</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Built for Students &amp; Placement Officers</h2>
+                    <p>One centralized platform covering eligibility verification, drive schedules, applications, and reporting.</p>
+                </div>
+            </div>
+            <div class="grid grid-3">
+                <div class="card card-hover">
+                    <h3>Automatic Eligibility Engine</h3>
+                    <p class="text-muted mt-1">Instant verification against minimum CGPA, branch, active backlogs, and graduation year with exact mismatch reasons.</p>
+                </div>
+                <div class="card card-hover">
+                    <h3>Drive &amp; Deadline Tracker</h3>
+                    <p class="text-muted mt-1">Stay ahead of application deadlines, venue details, package breakdowns, and upcoming interview schedules.</p>
+                </div>
+                <div class="card card-hover">
+                    <h3>Selection Pipeline &amp; Admin Reports</h3>
+                    <p class="text-muted mt-1">Track progress from Applied to Shortlisted, Assessment, Interview, and Selected with real-time officer announcements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Upcoming Campus Placement Drives</h2>
+                    <p>Log in as a student to check your personal eligibility and apply directly.</p>
+                </div>
+                <a href="placement-drives.html" class="btn btn-outline">View All Drives</a>
+            </div>
+            <div id="homeDrivesGrid" class="grid grid-3">
+                <div class="empty-state">Loading upcoming placement drives...</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>Campus Placement Eligibility &amp; Drive Tracker (CPE-DT)</strong>
+                <div class="text-sm">Training &amp; Placement Cell • Spring Boot + MySQL Portal</div>
+            </div>
+            <div class="text-sm">
+                <a href="login.html" style="color:#93c5fd;">Student &amp; Admin Login</a> •
+                <a href="register.html" style="color:#93c5fd;">Student Registration</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            updatePublicNavbar();
+            try {
+                const [companies, drives] = await Promise.all([
+                    apiRequest("/companies", "GET", null, false),
+                    apiRequest("/drives", "GET", null, false)
+                ]);
+                document.getElementById("homeTotalCompanies").textContent = companies.length;
+                document.getElementById("homeTotalDrives").textContent = drives.length;
+                const upcoming = drives.filter(d => d.status === "UPCOMING" || d.status === "ONGOING");
+                document.getElementById("homeUpcomingDrives").textContent = upcoming.length;
+
+                const grid = document.getElementById("homeDrivesGrid");
+                if (upcoming.length === 0) {
+                    grid.innerHTML = `<div class="empty-state">No upcoming drives scheduled right now.</div>`;
+                    return;
+                }
+                grid.innerHTML = upcoming.slice(0, 3).map(d => `
+                    <div class="card card-hover">
+                        <div class="company-header">
+                            <img src="${escapeHtml(d.companyLogoUrl || '')}" alt="${escapeHtml(d.companyName)}" class="company-logo">
+                            <div>
+                                <h3 style="font-size:1.05rem;">${escapeHtml(d.companyName)}</h3>
+                                <div class="text-sm text-muted">${escapeHtml(d.jobRole)}</div>
+                            </div>
+                        </div>
+                        <div class="meta-list">
+                            <div class="meta-item"><span>Package</span><strong>${d.packageLpa} LPA</strong></div>
+                            <div class="meta-item"><span>Min CGPA</span><strong>${d.minCgpa}</strong></div>
+                            <div class="meta-item"><span>Branches</span><strong>${escapeHtml(d.eligibleBranches)}</strong></div>
+                            <div class="meta-item"><span>Deadline</span><strong>${formatDate(d.applicationDeadline)}</strong></div>
+                        </div>
+                        <div class="flex-between mt-1">
+                            <span class="badge badge-upcoming">${escapeHtml(d.status)}</span>
+                            <a href="placement-drives.html" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                `).join("");
+            } catch (err) {
+                document.getElementById("homeDrivesGrid").innerHTML =
+                    `<div class="empty-state">Unable to load live drives. Make sure the Spring Boot backend is running on port 8080.</div>`;
+            }
+        });
+    </script>
+</body>
+</html>

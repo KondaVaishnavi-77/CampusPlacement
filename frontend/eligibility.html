@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eligibility Checker | CPE-DT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+                    <span class="topbar-title">Automatic Eligibility Checker</span>
+                </div>
+                <div class="user-pill" id="topbarUser"></div>
+            </header>
+
+            <main class="page-body">
+                <div class="card mb-2">
+                    <div class="flex-between mb-1">
+                        <div>
+                            <h3>Check Eligibility for Any Placement Drive</h3>
+                            <p class="text-muted text-sm">Compares your academic CGPA, branch, backlogs, and graduation year against company rules.</p>
+                        </div>
+                        <span class="badge badge-info" id="eligStudentSummary">Loading...</span>
+                    </div>
+
+                    <div class="filter-bar" style="padding:0;border:none;margin-bottom:0.5rem;">
+                        <select id="eligStudentSelect" class="form-control" style="max-width:280px;display:none;"></select>
+                        <select id="eligDriveSelect" class="form-control" style="flex:1;min-width:260px;">
+                            <option value="">Select a placement drive...</option>
+                        </select>
+                        <button type="button" id="checkSingleDriveBtn" class="btn btn-primary">Check Eligibility</button>
+                    </div>
+
+                    <div id="singleEligibilityResult" class="mt-2"></div>
+                </div>
+
+                <div class="card">
+                    <div class="flex-between mb-1">
+                        <h3>All Placement Drives — Eligibility Matrix</h3>
+                        <div>
+                            <select id="eligFilterStatus" class="form-control" style="padding:0.4rem 0.7rem;">
+                                <option value="ALL">All Drives</option>
+                                <option value="ELIGIBLE">Eligible Only</option>
+                                <option value="NOT_ELIGIBLE">Not Eligible Only</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="allEligibilityGrid" class="grid grid-2 mt-1">
+                        <div class="empty-state">Checking eligibility across all drives...</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/eligibility.js"></script>
+</body>
+</html>

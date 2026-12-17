@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Drives | CPE-DT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+                    <span class="topbar-title">Placement Drives &amp; Schedules</span>
+                </div>
+                <div class="user-pill" id="topbarUser"></div>
+            </header>
+
+            <main class="page-body">
+                <div class="filter-bar">
+                    <input type="text" id="driveSearch" placeholder="Search company, role, or skill..." style="flex:1;min-width:220px;">
+                    <select id="driveStatusFilter">
+                        <option value="ALL">All Statuses</option>
+                        <option value="UPCOMING">Upcoming</option>
+                        <option value="ONGOING">Ongoing</option>
+                        <option value="COMPLETED">Completed</option>
+                    </select>
+                </div>
+
+                <div id="drivesList" class="grid grid-2">
+                    <div class="empty-state">Loading placement drives...</div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Drive Details Modal -->
+    <div id="driveModal" class="modal-backdrop">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="driveModalTitle">Drive Details</h3>
+                <button type="button" class="modal-close" onclick="closeModal('driveModal')">&times;</button>
+            </div>
+            <div id="driveModalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>

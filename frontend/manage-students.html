@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students &amp; Applications | CPE-DT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+                    <span class="topbar-title">Student &amp; Application Management</span>
+                </div>
+                <div class="user-pill" id="topbarUser"></div>
+            </header>
+
+            <main class="page-body">
+                <!-- Registered Students Section -->
+                <div class="card mb-2">
+                    <div class="flex-between mb-1">
+                        <h3>Registered Students</h3>
+                    </div>
+                    <div class="filter-bar" style="padding:0;border:none;margin-bottom:0.85rem;">
+                        <input type="text" id="adminStudentSearch" placeholder="Search by name, roll no, email, or skill..." style="flex:1;min-width:220px;">
+                        <select id="adminStudentBranch">
+                            <option value="ALL">All Branches</option>
+                            <option value="CSE">CSE</option>
+                            <option value="IT">IT</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="ME">ME</option>
+                            <option value="CE">CE</option>
+                        </select>
+                        <button type="button" id="filterStudentsBtn" class="btn btn-primary btn-sm">Filter</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll No &amp; Name</th>
+                                    <th>Branch</th>
+                                    <th>CGPA</th>
+                                    <th>Backlogs</th>
+                                    <th>Batch</th>
+                                    <th>Resume</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminStudentsBody">
+                                <tr><td colspan="7">Loading students...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Student Applications Status Manager -->
+                <div class="card">
+                    <div class="flex-between mb-1">
+                        <h3>All Student Applications &amp; Selection Status</h3>
+                        <select id="adminAppStatusFilter" class="form-control" style="max-width:220px;">
+                            <option value="ALL">All Statuses</option>
+                            <option value="APPLIED">APPLIED</option>
+                            <option value="SHORTLISTED">SHORTLISTED</option>
+                            <option value="ASSESSMENT">ASSESSMENT</option>
+                            <option value="INTERVIEW">INTERVIEW</option>
+                            <option value="SELECTED">SELECTED</option>
+                            <option value="REJECTED">REJECTED</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Company &amp; Role</th>
+                                    <th>CGPA / Branch</th>
+                                    <th>Status</th>
+                                    <th>Remarks</th>
+                                    <th>Update</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminAllAppsBody">
+                                <tr><td colspan="6">Loading applications...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

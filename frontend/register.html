@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | CPE-DT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+<body class="auth-page">
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">CP</span>
+                <span>CPE-DT Portal</span>
+            </a>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline">Already Registered? Log In</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-wrapper">
+        <div class="auth-card wide">
+            <div class="auth-header">
+                <h1>Student Registration</h1>
+                <p>Create your placement profile to check eligibility and apply for campus drives.</p>
+            </div>
+
+            <div id="registerAlert" class="alert"></div>
+
+            <form id="registerForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" class="form-control" placeholder="e.g. Ananya Verma" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number *</label>
+                        <input type="text" id="rollNumber" class="form-control" placeholder="e.g. 22CSE145" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">College Email *</label>
+                        <input type="email" id="email" class="form-control" placeholder="student@campus.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="9876543210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="branch">Department / Branch *</label>
+                        <select id="branch" class="form-control" required>
+                            <option value="">Select Branch</option>
+                            <option value="CSE">CSE - Computer Science</option>
+                            <option value="IT">IT - Information Technology</option>
+                            <option value="ECE">ECE - Electronics &amp; Comm.</option>
+                            <option value="EEE">EEE - Electrical &amp; Electronics</option>
+                            <option value="ME">ME - Mechanical Engineering</option>
+                            <option value="CE">CE - Civil Engineering</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="graduationYear">Graduation Year *</label>
+                        <input type="number" id="graduationYear" class="form-control" value="2027" min="2020" max="2035" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cgpa">Current CGPA (0 - 10) *</label>
+                        <input type="number" id="cgpa" class="form-control" step="0.01" min="0" max="10" placeholder="8.25" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="backlogs">Active Backlogs *</label>
+                        <input type="number" id="backlogs" class="form-control" min="0" value="0" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="skills">Technical Skills</label>
+                        <input type="text" id="skills" class="form-control" placeholder="Java, Spring Boot, SQL, Python, React">
+                        <div class="form-hint">Comma-separated skills (you can also upload your resume from your Profile page after registering).</div>
+                    </div>
+                    <div class="form-group full">
+                        <label for="password">Password (min 6 characters) *</label>
+                        <input type="password" id="password" class="form-control" minlength="6" placeholder="Create a strong password" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="registerBtn" class="btn btn-primary btn-lg" style="width:100%;">
+                    Create Student Account
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
